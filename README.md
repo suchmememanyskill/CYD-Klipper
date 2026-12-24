@@ -11,7 +11,7 @@ Also now with Bambu Lab and Octoprint printers!
 
 ### Required hardware
 
-A ESP32-2432S028R is required to run this project. You can find out where to buy these on the ["ESP32 Cheap Yellow Display"](https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display#where-to-buy) repository.
+An ESP32 screen supported by one of the PlatformIO environments is required to run this project. You can find out where to buy the original ["ESP32 Cheap Yellow Display"](https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display#where-to-buy) on its project page.
 
 ### Features
 - View printer status
@@ -56,6 +56,11 @@ All links below are affiliate links. Please also check yourself if there is a ch
 
 *ESP32-3248S035C (3.5" Capacitive)*
 - [microB version](https://s.click.aliexpress.com/e/_oCqygE9)
+
+*Guition JC4827W543R_I (4.3" Resistive)*
+- Select the `esp32-JC4827W543R_I` PlatformIO environment.
+- Uses the NV3041A display and XPT2046 resistive touch controller.
+- Touch coordinates use reference calibration values. Verify the center and four corners in both screen orientations; adjust the `TOUCH_XPT2046_RAW_*` values in [`ESP32-JC4827W543C_touch.h`](CYD-Klipper/src/core/device/ESP32-JC4827W543C_touch.h) if needed.
 
 ### Screenshots
 (Quite literally shots of the screen. I'm sorry)

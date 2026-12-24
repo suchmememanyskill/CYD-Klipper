@@ -9,3 +9,9 @@ in the development cycle.
 
 More information about PlatformIO Unit Testing:
 - https://docs.platformio.org/en/latest/advanced/unit-testing/index.html
+
+The JC4827W543R_I touch regression test can also be run on a host with g++,
+from the CYD-Klipper project directory:
+
+g++ -std=c++17 -Wall -Wextra -Werror -I test/jc4827_touch/stubs test/jc4827_touch/test_touch.cpp -o /tmp/cyd-jc4827-touch-test
+/tmp/cyd-jc4827-touch-test

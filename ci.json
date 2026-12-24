@@ -58,6 +58,13 @@
         "s3": true,
         "brand": "Guition"
     },
+    "esp32-JC4827W543R_I": {
+        "name": "ESP-JC4827W543R_I (4.3\" Resistive)",
+        "site": true,
+        "s3": true,
+        "flash_size": "4MB",
+        "brand": "Guition"
+    },
     "esp32-JC8048W550": {
         "name": "Guition JC8048W550 (5\" Capacitive)",
         "site": true,

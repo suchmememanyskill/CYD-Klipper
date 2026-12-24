@@ -40,6 +40,7 @@ This merged_firmware.bin file is a ready to flash image. Note that flashing this
 4. Expand the folder/tab for your specific screen
     - Entries with the suffix '-SD' are using the smartdisplay driver. Entries without this suffix are using a custom driver
     - Usually, a custom driver is preferred over the smartdisplay driver
+    - For the Guition JC4827W543R_I, select the `esp32-JC4827W543R_I` environment
 5. Connect the display to your computer
 6. Click 'Upload and Monitor'
     - This will start compiling the code, and after upload it to the display
