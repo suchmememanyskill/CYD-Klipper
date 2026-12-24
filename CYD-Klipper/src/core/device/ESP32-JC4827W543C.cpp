@@ -1,4 +1,4 @@
-#ifdef CYD_BOARD_JC4827W543C
+#if defined(CYD_BOARD_JC4827W543C) || defined(CYD_BOARD_JC4827W543R_I)
 
 #include "../screen_driver.h"
 #include <Arduino_GFX_Library.h>
@@ -82,4 +82,4 @@ void screen_setup()
     lv_indev_drv_register(&indev_drv);
 }
 
-#endif // CYD_BOARD_JC4827W543C
+#endif // JC4827W543 display variants

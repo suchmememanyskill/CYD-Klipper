@@ -1,0 +1,67 @@
+{
+    "name": "ESP32-JC4827W543R_I",
+    "url": "https://github.com/profi-max/JC4827W543_4.3inch_ESP32S3_board",
+    "vendor": "Guition",
+    "build": {
+        "arduino": {
+            "ldscript": "esp32s3_out.ld",
+            "memory_type": "qio_opi",
+            "partitions": "default.csv"
+        },
+        "core": "esp32",
+        "mcu": "esp32s3",
+        "variant": "esp32s3",
+        "f_cpu": "240000000L",
+        "f_flash": "80000000L",
+        "extra_flags": [
+            "-DBOARD_HAS_PSRAM",
+            "-DLCD_WIDTH=480",
+            "-DLCD_HEIGHT=272",
+            "-DCYD_SCREEN_GAP_PX=8",
+            "-DCYD_SCREEN_FONT=lv_font_montserrat_14",
+            "-DCYD_SCREEN_FONT_SMALL=lv_font_montserrat_12",
+            "-DCYD_SCREEN_WIDTH_PX=480",
+            "-DCYD_SCREEN_HEIGHT_PX=272",
+            "-DCYD_SCREEN_SIDEBAR_SIZE_PX=50",
+            "-DCYD_SCREEN_MIN_BUTTON_HEIGHT_PX=40",
+            "-DCYD_SCREEN_MIN_BUTTON_WIDTH_PX=45",
+            "-DLCD_CS=45",
+            "-DLCD_CLK=47",
+            "-DLCD_D0=21",
+            "-DLCD_D1=48",
+            "-DLCD_D2=40",
+            "-DLCD_D3=39",
+            "-DLCD_RST=-1",
+            "-DLCD_DC=8",
+            "-DLCD_BL_PIN=1",
+            "-DCYD_BOARD_JC4827W543R_I",
+            "-DCYD_SCREEN_DISABLE_TOUCH_CALIBRATION",
+            "-DUSER_SETUP_LOADED",
+            "-DARDUINO_USB_CDC_ON_BOOT=1",
+            "-DCYD_S3"
+        ],
+        "flash_mode": "qio",
+        "hwids": [
+            [
+                "0X303A",
+                "0x1001"
+            ]
+        ]
+    },
+    "upload": {
+        "flash_size": "4MB",
+        "flash_mode": "qio",
+        "maximum_ram_size": 327680,
+        "maximum_size": 1310720,
+        "require_upload_port": true,
+        "speed": 921600
+    },
+    "frameworks": [
+        "arduino",
+        "espidf"
+    ],
+    "connectivity": [
+        "wifi",
+        "bluetooth"
+    ]
+}

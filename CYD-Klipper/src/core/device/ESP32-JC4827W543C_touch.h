@@ -10,23 +10,28 @@
  * TouchLib: https://github.com/mmMicky/TouchLib.git
  ******************************************************************************/
 
-/* uncomment for XPT2046 */
-// #define TOUCH_XPT2046
-// #define TOUCH_XPT2046_SCK 12
-// #define TOUCH_XPT2046_MISO 13
-// #define TOUCH_XPT2046_MOSI 11
-// #define TOUCH_XPT2046_CS 38
-// #define TOUCH_XPT2046_INT 3
-// #define TOUCH_XPT2046_ROTATION 0
-// #define TOUCH_XPT2046_SAMPLES 50
-
- //uncomment for most capacitive touchscreen
- #define TOUCH_MODULES_GT911 // GT911 / CST_SELF / CST_MUTUAL / ZTW622 / L58 / FT3267 / FT5x06
- #define TOUCH_MODULE_ADDR GT911_SLAVE_ADDRESS1 // CTS328_SLAVE_ADDRESS / L58_SLAVE_ADDRESS / CTS826_SLAVE_ADDRESS / CTS820_SLAVE_ADDRESS / CTS816S_SLAVE_ADDRESS / FT3267_SLAVE_ADDRESS / FT5x06_ADDR / GT911_SLAVE_ADDRESS1 / GT911_SLAVE_ADDRESS2 / ZTW622_SLAVE1_ADDRESS / ZTW622_SLAVE2_ADDRESS
- #define TOUCH_SCL 4
- #define TOUCH_SDA 8
- #define TOUCH_RES 38
- #define TOUCH_INT 3
+#if defined(CYD_BOARD_JC4827W543R_I)
+#define TOUCH_XPT2046
+#define TOUCH_XPT2046_SCK 12
+#define TOUCH_XPT2046_MISO 13
+#define TOUCH_XPT2046_MOSI 11
+#define TOUCH_XPT2046_CS 38
+#define TOUCH_XPT2046_INT 3
+#define TOUCH_XPT2046_ROTATION 0
+#define TOUCH_XPT2046_SAMPLES 50
+/* Initial raw calibration from the JC4827W543R_I reference sketch. */
+#define TOUCH_XPT2046_RAW_X_MIN 230
+#define TOUCH_XPT2046_RAW_X_MAX 3860
+#define TOUCH_XPT2046_RAW_Y_MIN 290
+#define TOUCH_XPT2046_RAW_Y_MAX 3750
+#else
+#define TOUCH_MODULES_GT911
+#define TOUCH_MODULE_ADDR GT911_SLAVE_ADDRESS1
+#define TOUCH_SCL 4
+#define TOUCH_SDA 8
+#define TOUCH_RES 38
+#define TOUCH_INT 3
+#endif
 
 // Please fill below values from Arduino_GFX Example - TouchCalibration
 bool touch_swap_xy = false;
@@ -42,6 +47,8 @@ int16_t touch_last_x = 0, touch_last_y = 0;
 #if defined(TOUCH_XPT2046)
 #include <XPT2046_Touchscreen.h>
 #include <SPI.h>
+// The display uses SPI2; the touch controller needs the separate HSPI bus.
+SPIClass touch_spi(HSPI);
 XPT2046_Touchscreen ts(TOUCH_XPT2046_CS, TOUCH_XPT2046_INT);
 
 #elif defined(TOUCH_MODULE_ADDR) // TouchLib
@@ -57,6 +64,23 @@ void touch_init(int16_t w, int16_t h, uint8_t r)
   touch_max_y = h - 1;
   if (touch_map_x1 == -1)
   {
+#if defined(TOUCH_XPT2046)
+    touch_swap_xy = false;
+    if (r == 2)
+    {
+      touch_map_x1 = TOUCH_XPT2046_RAW_X_MAX;
+      touch_map_x2 = TOUCH_XPT2046_RAW_X_MIN;
+      touch_map_y1 = TOUCH_XPT2046_RAW_Y_MIN;
+      touch_map_y2 = TOUCH_XPT2046_RAW_Y_MAX;
+    }
+    else
+    {
+      touch_map_x1 = TOUCH_XPT2046_RAW_X_MIN;
+      touch_map_x2 = TOUCH_XPT2046_RAW_X_MAX;
+      touch_map_y1 = TOUCH_XPT2046_RAW_Y_MAX;
+      touch_map_y2 = TOUCH_XPT2046_RAW_Y_MIN;
+    }
+#else
     switch (r)
     {
     case 3:
@@ -88,11 +112,12 @@ void touch_init(int16_t w, int16_t h, uint8_t r)
       touch_map_y2 = touch_max_y;
       break;
     }
+#endif
   }
 
 #if defined(TOUCH_XPT2046)
-  SPI.begin(TOUCH_XPT2046_SCK, TOUCH_XPT2046_MISO, TOUCH_XPT2046_MOSI, TOUCH_XPT2046_CS);
-  ts.begin();
+  touch_spi.begin(TOUCH_XPT2046_SCK, TOUCH_XPT2046_MISO, TOUCH_XPT2046_MOSI, TOUCH_XPT2046_CS);
+  ts.begin(touch_spi);
   ts.setRotation(TOUCH_XPT2046_ROTATION);
 
 #elif defined(TOUCH_MODULE_ADDR) // TouchLib
@@ -135,6 +160,10 @@ void translate_touch_raw()
     touch_last_x = map(touch_raw_x, touch_map_x1, touch_map_x2, 0, touch_max_x);
     touch_last_y = map(touch_raw_y, touch_map_y1, touch_map_y2, 0, touch_max_y);
   }
+#if defined(TOUCH_XPT2046)
+  touch_last_x = constrain(touch_last_x, 0, touch_max_x);
+  touch_last_y = constrain(touch_last_y, 0, touch_max_y);
+#endif
   // Serial.printf("touch_raw_x: %d, touch_raw_y: %d, touch_last_x: %d, touch_last_y: %d\n", touch_raw_x, touch_raw_y, touch_last_x, touch_last_y);
 }
 
