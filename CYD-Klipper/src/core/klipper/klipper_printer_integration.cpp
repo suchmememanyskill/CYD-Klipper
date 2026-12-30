@@ -46,8 +46,13 @@ bool KlipperPrinter::send_gcode(const char *gcode, bool wait)
 
     try
     {
-        client.GET();
-        return true;
+        int httpCode = client.POST("");
+        if (httpCode != 200)
+        {
+            LOG_F(("Failed to send gcode. HTTP code: %d\n", httpCode))
+            return false;
+        }
+        return true; 
     }
     catch (...)
     {
@@ -94,7 +99,7 @@ bool KlipperPrinter::send_emergency_stop()
 
     try
     {
-        return client.GET() == 200;
+        return client.POST("") == 200;
     }
     catch (...)
     {
