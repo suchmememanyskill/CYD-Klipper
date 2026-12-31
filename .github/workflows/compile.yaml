@@ -42,10 +42,17 @@ jobs:
         run: |
           python3 ci.py
 
+      - name: Set artifact build date
+        id: build_meta
+        shell: pwsh
+        run: |
+          $date = [DateTime]::UtcNow.ToString('yyyy-MM-dd')
+          "date=$date" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
       - name: Upload artifact 
         uses: actions/upload-artifact@v7
         with:
-          name: firmware
+          name: firmware-${{ github.run_number }}-${{ steps.build_meta.outputs.date }}
           path: ./out 
 
       - name: Upload GitHub Page Artifact
