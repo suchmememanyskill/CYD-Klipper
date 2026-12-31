@@ -1,13 +1,29 @@
 import subprocess
 
 def extract_commit() -> str:
-    git_describe_output = subprocess.run(["git", "describe", "--tags"], stdout=subprocess.PIPE, text=True, check=True).stdout.strip()
-    split_output = git_describe_output.split("-")
+    try:
+        git_describe_output = subprocess.run(
+            ["git", "describe", "--tags"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        split_output = git_describe_output.split("-")
 
-    if (len(split_output) >= 3):
-        return f"{split_output[0]}\\ ({split_output[2][1:]})"
-    else:
-        return split_output[0]
+        if (len(split_output) >= 3):
+            return f"{split_output[0]}\\ ({split_output[2][1:]})"
+        else:
+            return split_output[0]
+    except subprocess.CalledProcessError:
+        git_commit_output = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        return f"dev-{git_commit_output}"
 
 try:
     version = extract_commit()

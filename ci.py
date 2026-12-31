@@ -33,8 +33,24 @@ def get_manifest(base_path : str, device_name : str, is_s3 : bool):
     }
 
 def extract_commit() -> str:
-    git_describe_output = subprocess.run(["git", "describe", "--tags"], stdout=subprocess.PIPE, text=True, check=True).stdout.strip()
-    return git_describe_output.split("-")[0]
+    try:
+        git_describe_output = subprocess.run(
+            ["git", "describe", "--tags", "--abbrev=0"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        return git_describe_output
+    except subprocess.CalledProcessError:
+        git_commit_output = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        return f"dev-{git_commit_output}"
 
 repo_version = extract_commit()
 configurations = []
