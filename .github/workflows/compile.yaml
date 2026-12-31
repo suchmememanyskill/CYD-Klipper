@@ -42,17 +42,19 @@ jobs:
         run: |
           python3 ci.py
 
-      - name: Set artifact build date
+      - name: Set artifact build metadata
         id: build_meta
         shell: pwsh
         run: |
           $date = [DateTime]::UtcNow.ToString('yyyy-MM-dd')
+          $build = '{0:D2}' -f [int]$env:GITHUB_RUN_NUMBER
           "date=$date" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "build=$build" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
       - name: Upload artifact 
         uses: actions/upload-artifact@v7
         with:
-          name: firmware-${{ github.run_number }}-${{ steps.build_meta.outputs.date }}
+          name: firmware-${{ steps.build_meta.outputs.date }}-Build_${{ steps.build_meta.outputs.build }}
           path: ./out 
 
       - name: Upload GitHub Page Artifact
